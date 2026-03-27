@@ -260,7 +260,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20240901.IFabricModel
+### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260201.IFabricModel
 
 ## NOTES
 
