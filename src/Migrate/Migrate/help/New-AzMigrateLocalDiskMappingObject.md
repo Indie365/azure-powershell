@@ -138,7 +138,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260201.AzLocalDiskInput
+### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260501.AzLocalDiskInput
 
 ## NOTES
 

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See License.txt in the project root for license information.
 using System;
 
-namespace Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260201
+namespace Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260501
 {
     public class AzLocalDiskInput
     {

@@ -448,7 +448,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260201.IJobModel
+### Microsoft.Azure.PowerShell.Cmdlets.Migrate.Models.Api20260501.IJobModel
 
 ## NOTES
 
