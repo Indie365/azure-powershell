@@ -103,7 +103,8 @@ FunctionsToExport = 'Get-AzSentinelAlertRule', 'Get-AzSentinelAlertRuleAction',
                'Update-AzSentinelBookmarkRelation', 
                'Update-AzSentinelDataConnector', 'Update-AzSentinelEntityQuery', 
                'Update-AzSentinelIncident', 'Update-AzSentinelIncidentComment', 
-               'Update-AzSentinelIncidentRelation', 'Update-AzSentinelSetting'
+               'Update-AzSentinelIncidentRelation', 
+               'Update-AzSentinelOnboardingState', 'Update-AzSentinelSetting'
 
 # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
 CmdletsToExport = @()
