@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Commands.StorageSync.Interop.DataObjects;
+using Commands.StorageSync.Interop.Interfaces;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Commands.StorageSync.Common;
 using Microsoft.Azure.Commands.StorageSync.Interop.Enums;
@@ -141,6 +142,13 @@ namespace Microsoft.Azure.Commands.StorageSync.Cmdlets
 
                 bool? identity = default;
 
+                IEcsManagement ecsManagement = StorageSyncClientWrapper.StorageSyncResourceManager.CreateEcsManagement();
+                int hr = ecsManagement.GetSyncServerId(out string localServerId);
+                if (hr != 0 || !Guid.TryParse(localServerId, out Guid localServerGuid))
+                {
+                    throw new PSArgumentException("Unable to retrieve the local server ID. Ensure the Azure File Sync agent is installed and running.");
+                }
+
                 if (this.IsParameterBound(c => c.InputObject))
                 {
                     resourceName = InputObject.ServerId;
@@ -149,9 +157,14 @@ namespace Microsoft.Azure.Commands.StorageSync.Cmdlets
                 }
                 else
                 {
-                    resourceName = ServerId;
                     resourceGroupName = ResourceGroupName;
                     storageSyncServiceName = StorageSyncServiceName;
+                    resourceName = this.IsParameterBound(c => c.ServerId) ? ServerId : localServerId;
+                }
+
+                if (!Guid.TryParse(resourceName, out Guid resourceServerGuid) || resourceServerGuid != localServerGuid)
+                {
+                    throw new PSArgumentException($"The provided ServerId '{resourceName}' does not match the local machine's server ID '{localServerGuid}'. Run this command on the correct server.");
                 }
 
                 if (this.IsParameterBound(c => c.Identity))
@@ -159,10 +172,10 @@ namespace Microsoft.Azure.Commands.StorageSync.Cmdlets
                     identity = Identity;
                 }
 
-                RegisteredServer registeredServer = StorageSyncClientWrapper.StorageSyncManagementClient.RegisteredServers.Get(resourceGroupName, storageSyncServiceName, ServerId);
+                RegisteredServer registeredServer = StorageSyncClientWrapper.StorageSyncManagementClient.RegisteredServers.Get(resourceGroupName, storageSyncServiceName, resourceName);
                 if (registeredServer == null)
                 {
-                    throw new PSArgumentException($"Server {ServerId} not found.");
+                    throw new PSArgumentException($"Server {resourceName} not found.");
                 }
                 if (registeredServer.ServerRole == InternalObjects.ServerRoleType.ClusterName.ToString())
                 {
