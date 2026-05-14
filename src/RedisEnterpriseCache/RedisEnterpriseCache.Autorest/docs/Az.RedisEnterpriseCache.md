@@ -1,6 +1,6 @@
 ---
 Module Name: Az.RedisEnterpriseCache
-Module Guid: bd2e5e87-81f1-459f-9f55-4daaf5d3d27e
+Module Guid: 82e88e50-68df-4284-98c5-f6c58186c025
 Download Help Link: https://learn.microsoft.com/powershell/module/az.redisenterprisecache
 Help Version: 1.0.0.0
 Locale: en-US
@@ -73,5 +73,5 @@ Updates an existing Redis Enterprise cluster
 Updates an existing Redis Enterprise database
 
 ### [Update-AzRedisEnterpriseCacheDatabaseDbRedisVersion](Update-AzRedisEnterpriseCacheDatabaseDbRedisVersion.md)
-Upgrades the database Redis version to the latest available.
+Updates the database Redis version to the latest available.
 
