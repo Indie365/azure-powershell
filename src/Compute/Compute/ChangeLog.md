@@ -31,6 +31,7 @@
     - Added `-StorageFaultDomainAlignment` parameter to `Add-AzVmssDataDisk` to set per-disk storage FD alignment for data disks in a VMSS template. Valid values are 'Aligned' and 'BestEffortAligned'.
     - Added `-StorageFaultDomainAlignment` parameter to `Set-AzVMOSDisk` to set per-disk storage FD alignment for the OS disk on VMs within a VMSS Flex. Valid values are 'Aligned' and 'BestEffortAligned'.
     - Added `-StorageFaultDomainAlignment` parameter to `Add-AzVMDataDisk` to set per-disk storage FD alignment for data disks on VMs within a VMSS Flex. Valid values are 'Aligned' and 'BestEffortAligned'.
+
 ## Version 11.5.0
 * Added `-Feature` parameter to `Update-AzGalleryImageDefinition` to allow updating existing gallery image features (such as DiskControllerTypes, SecurityType, IsAcceleratedNetwork, and IsHibernate). Each feature supports a `StartsAtVersion` property to specify the minimum gallery image version that supports the updated feature.
 * Added `-AllowUpdateImage` parameter to `Update-AzGalleryImageDefinition`. Must be set to true when using the `-Feature` parameter to update gallery image features.
