@@ -16,9 +16,9 @@ If a storage task assignment is already created and a subsequent create request 
 
 ```
 New-AzStorageTaskAssignment -AccountName <String> -Name <String> -ResourceGroupName <String>
- [-SubscriptionId <String>] -Description <String> [-Enabled] -ReportPrefix <String> -TaskId <String>
- -TriggerType <String> [-EndBy <DateTime>] [-Interval <Int32>] [-IntervalUnit <String>] [-StartFrom <DateTime>]
- [-StartOn <DateTime>] [-TargetExcludePrefix <String[]>] [-TargetPrefix <String[]>]
+ [-SubscriptionId <String>] [-Description <String>] [-Enabled] [-EndBy <DateTime>] [-Interval <Int32>]
+ [-IntervalUnit <String>] [-ReportPrefix <String>] [-StartFrom <DateTime>] [-StartOn <DateTime>]
+ [-TargetExcludePrefix <String[]>] [-TargetPrefix <String[]>] [-TaskId <String>] [-TriggerType <String>]
  [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
@@ -117,6 +117,49 @@ Type                            : Microsoft.Storage/storageAccounts/storageTaskA
 
 This command creates a task assignment that runs every 10 days from 8/6/2024 5:30:39 PM to 12/24/2024 6:45:03 PM.
 
+### Example 3: Create a task assignment with MockRun
+```powershell
+$taskid = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myresourcegroup/providers/Microsoft.StorageActions/storageTasks/mytask"
+New-AzStorageTaskAssignment -accountname myaccount -name mytaskassignment -resourcegroupname myresourcegroup -TriggerType MockRun -StartOn (Get-Date).AddDays(1).ToUniversalTime() -TaskId $taskid -ReportPrefix test -Description "my task assignment"
+```
+
+```output
+Description                     : my task assignment
+Enabled                         : True
+EndBy                           : 
+Id                              : /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myresourcegroup/providers/Microsoft.Storage/storageAccounts/myaccount/storageTaskAssignments/myassignment
+Interval                        : 
+IntervalUnit                    : 
+Name                            : mytaskassignment
+ProvisioningState               : Succeeded
+ReportPrefix                    : test
+ResourceGroupName               : myresourcegroup
+RunStatusEnum                   :
+RunStatusError                  :
+RunStatusFinishTime             :
+RunStatusObjectFailedCount      :
+RunStatusObjectsOperatedOnCount :
+RunStatusObjectsSucceededCount  :
+RunStatusObjectsTargetedCount   :
+RunStatusRunResult              :
+RunStatusStartTime              :
+RunStatusStorageAccountId       :
+RunStatusSummaryReportPath      :
+RunStatusTaskAssignmentId       :
+RunStatusTaskId                 :
+RunStatusTaskVersion            :
+StartFrom                       : 
+StartOn                         : 5/6/2026 5:30:39 PM
+TargetExcludePrefix             :
+TargetPrefix                    :
+TaskId                          : /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myresourcegroup/providers/Microsoft.StorageActions/storageTasks/
+                                  mytask
+TriggerType                     : MockRun
+Type                            : Microsoft.Storage/storageAccounts/storageTaskAssignments
+```
+
+This command creates a task assignment with MockRun.
+
 ## PARAMETERS
 
 ### -AccountName
@@ -174,7 +217,7 @@ Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -189,7 +232,7 @@ Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -283,7 +326,7 @@ Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -393,7 +436,7 @@ Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -408,7 +451,7 @@ Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False

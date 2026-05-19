@@ -18,6 +18,9 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Supported Storage task assignment TriggerType new value MockRun
+    - `New-AzStorageTaskAssignment`
+    - `Update-AzStorageTaskAssignment`
 * Added support for Smart access tier
     - `New-AzStorageAccount`
     - `Set-AzStorageAccount`
